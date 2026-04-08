@@ -1,0 +1,24 @@
+Original prompt: logika game cloud builder masih rusak. perbaiki dan sempurnakan konsep, animasi, dan UI nya
+
+- 2026-04-08: Mulai rombak Cloud Builder dari drag-drop sederhana menjadi misi 3 tahap yang lebih robust.
+- Target utama:
+  - drag, tap/click, dan keyboard sama-sama bisa dipakai
+  - urutan tahap lebih jelas dan tidak mudah bikin user bingung
+  - feedback, animasi, dan reset terasa lengkap
+- 2026-04-08: Cloud Builder dirombak menjadi misi 3 tahap dengan stage tracker, helper panel, target aktif, dan hasil belajar yang lebih jelas.
+- 2026-04-08: Bug overlay target yang saling menimpa ditemukan saat uji browser dan diperbaiki dengan ukuran target yang lebih presisi.
+- 2026-04-08: Bug sentuh ditemukan saat tap memicu seleksi lalu langsung membatalkannya lagi; diperbaiki dengan guard untuk synthetic click dan handler touch langsung pada target.
+- 2026-04-08: Iterasi visual kedua:
+  - drag preview diganti jadi token ikon, bukan blok teks
+  - dropzone di scene disederhanakan jadi slot visual
+  - scene diberi efek yang lebih kentara untuk panas matahari, uap, awan, hujan, dan banner selesai
+- 2026-04-08: Verifikasi visual langsung menunjukkan animasi kini terlihat jelas pada desktop dan touch viewport.
+- 2026-04-08: Menu baru `CP / TP / ATP` ditambahkan ke dashboard sebagai satu pintu khusus acuan Kurikulum Merdeka.
+- 2026-04-08: Layar kurikulum memakai acuan utama IPAS Fase C untuk kelas 5 SD, dengan catatan penguat dari Fase B karena topik siklus air muncul eksplisit di fase tersebut.
+- 2026-04-08: Tab `CP`, `TP`, dan `ATP` dibuat terpisah dari tab materi lama agar interaksi tidak saling bentrok.
+- Verifikasi:
+  - `node --check app.js`
+  - browser check manual via Playwright script untuk desktop completion dan touch step 1
+  - hasil: desktop mencapai `3/3` dengan class scene `show-evap show-cloud show-rain is-complete`; touch mencapai `1/3` dan animasi evaporasi aktif tanpa console error
+  - browser check untuk marker dashboard, navigasi ke screen kurikulum, perpindahan tab `CP/TP/ATP`, dan viewport mobile
+  - hasil: screen `screen-kurikulum` aktif normal di desktop dan mobile tanpa console error
