@@ -1,0 +1,3 @@
+user: fadilyusuf725-commits
+repo: AquaQuest
+pages-build-deployment: /.github/workflows/pages.yml
